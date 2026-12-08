@@ -1,10 +1,13 @@
 ﻿using System.Collections.ObjectModel;
+using System.IO;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using IViewStrain.Models.Parameters;
 using IViewStrain.Repository.Managers;
 using Ncto.Luk.Controls.WPF;
 using Ncto.Luk.iViewDB;
+using Ncto.Luk.iViewDBIDs;
 using Ncto.Luk.PigData.Imu.Idat;
 using Ncto.Luk.PigData.Imu.Ndat;
 using Ncto.Luk.Tools.IO;
@@ -18,9 +21,12 @@ namespace IViewStrain.View
     /// </summary>
     public partial class LoadingControl : UserControl
     {
+        public event Action<LoadingControl> InitializationCompleted;
+
         private const string IVDPROJECTEXTENSION = ".ivdproj";
         private readonly GlobalManager _globalManager;
         private InitParameters _initParameters;
+        private InspectionsContext _inspectionsContext;
         private bool SetEnabledBtn
         {
             set
@@ -30,7 +36,6 @@ namespace IViewStrain.View
                 UploadPF_Button.IsEnabled = value;
             }
         }
-        public ObservableCollection<object> Items { get; set; }
 
         public LoadingControl(GlobalManager globalManager)
         {
@@ -40,10 +45,35 @@ namespace IViewStrain.View
             UpdateCulture();
 
             RecentFiles.Init(globalManager.IViewDBEnvironment.RecentFiles);
-
-            Items = new ObservableCollection<object>();
         }
 
+        private static string GetFullPathAndFileExists(string relativePath, string basePath)
+        {
+            if (string.IsNullOrEmpty(relativePath) || string.IsNullOrEmpty(basePath)) return string.Empty;
+
+            string fullPath = PathTools.GetFullPath(relativePath, basePath);
+            return PathTools.FileExist(fullPath) ? fullPath : string.Empty;
+        }
+        private void LoadInitParameters(string pathProjectFile)
+        {
+            if (!PathTools.FileExist(pathProjectFile)) return;
+
+            try
+            {
+                using StreamReader reader = new(pathProjectFile);
+                var data = reader.ReadToEnd();
+                _initParameters = JsonSerializer.Deserialize<InitParameters>(data);
+            }
+            catch (Exception ex)
+            {
+                Luk_MessageBox.Show(App.Current.MainWindow,
+                                    App.Current.TryFindResource("VSstr_ErrorLoadingProjectFile") as string,
+                                    ex.Message,
+                                    MessageBoxButton.OK,
+                                    MessageBoxImage.Error,
+                                    _globalManager.IViewDBEnvironment.LangID);
+            }
+        }
         private HashSet<string> GetSelectedInspections(string dbName, string caption)
         {
             if (_initParameters is null) return new HashSet<string>();
@@ -69,10 +99,6 @@ namespace IViewStrain.View
                     break;
             }
         }
-        private void Close()
-        {
-            
-        }
         private void Reset()
         {
             _initParameters = null;
@@ -81,6 +107,11 @@ namespace IViewStrain.View
             RecentFiles.Visibility = Visibility.Visible;
             UploadDF_StackPanel.Visibility = Visibility.Collapsed;
             UploadDB_StackPanel.Visibility = Visibility.Collapsed;
+        }
+        public void Close()
+        {
+            _initParameters = null;
+            _inspectionsContext = null;
         }
 
         // EVENTS
@@ -178,9 +209,56 @@ namespace IViewStrain.View
         }
         private void ContinueDF_BtnClick(object sender, RoutedEventArgs e)
         {
+            static bool CanContinueWithParameters(InitParameters initParameters)
+            {
+                if (initParameters is null) return false;
 
+                return !string.IsNullOrEmpty(initParameters.ImuDataPath) || !string.IsNullOrEmpty(initParameters.ProfileDataPath);
+            }
+            static InspectionInfo CreateInspectionInfo(InitParameters initParameters)
+            {
+                InspectionInfo inspectionInfo = new(null, null, null, TableId.Undef);
+
+                if (!string.IsNullOrEmpty(initParameters.ImuDataPath)) inspectionInfo.ImuDataFile = initParameters.ImuDataPath;
+                if (!string.IsNullOrEmpty(initParameters.ProfileDataPath)) inspectionInfo.ProfileDataFile = initParameters.ProfileDataPath;
+
+                return inspectionInfo;
+            }
+
+            if (!CanContinueWithParameters(_initParameters)) return;
+
+            try
+            {
+                _inspectionsContext = new InspectionsContext()
+                {
+                    // MasterRun
+                    MasterInspectionInfo = CreateInspectionInfo(_initParameters)
+                };
+                // PreviousRuns
+                foreach (var run in _initParameters.PreviousRuns)
+                {
+                    if (CanContinueWithParameters(run))
+                    {
+                        _inspectionsContext.PreviousInspectionInfos.Add(CreateInspectionInfo(run));
+                    }
+                }
+
+                if (_globalManager.InitChartMediator(_inspectionsContext))
+                {
+                    InitializationCompleted?.Invoke(this);
+                }
+            }
+            catch (Exception ex)
+            {
+                Luk_MessageBox.Show(App.Current.MainWindow,
+                                    App.Current.TryFindResource("VSstr_Error") as string,
+                                    ex.Message,
+                                    MessageBoxButton.OK,
+                                    MessageBoxImage.Error,
+                                    _globalManager.IViewDBEnvironment.LangID);
+            }
         }
-        // Загрузить инспекции
+        // Загрузить БД
         private void UploadDB_BtnClick(object sender, RoutedEventArgs e)
         {
             _initParameters = new();
@@ -233,7 +311,7 @@ namespace IViewStrain.View
                 var selectedInspections = GetSelectedInspections(ip.DbName, ip.InspectionCaption);
                 ProjectInfo projectInfo = new(ip.DbName, true);
                 // Список с актуальными элементами
-                var targetInspections = projectInfo.InspInfo.Where(w => w.TableId is Ncto.Luk.iViewDBIDs.TableId.Features
+                var targetInspections = projectInfo.InspInfo.Where(w => w.TableId is TableId.Features
                                                                      && !selectedInspections.Contains(w.Caption))
                                                             .ToList();
                 if (ip.Inspections is null)
@@ -291,21 +369,193 @@ namespace IViewStrain.View
         }
         private void ContinueDB_BtnClick(object sender, RoutedEventArgs e)
         {
+            static bool CanContinueWithParameters(InitParameters initParameters)
+            {
+                if (initParameters is null) return false;
 
+                return !string.IsNullOrEmpty(initParameters.DbName)
+                       && !string.IsNullOrEmpty(initParameters.InspectionCaption)
+                       && initParameters.Inspections?.Count > 0;
+            }
+            static InspectionInfo CreateInspectionInfo(InitParameters initParameters, GlobalManager globalManager)
+            {
+                InspectionInfo inspectionInfo = null;
+                var inspections = initParameters.Inspections.Where(i => string.Equals(i.Caption, initParameters.InspectionCaption, StringComparison.Ordinal))
+                                                            .ToArray();
+                if (inspections.Length > 0)
+                {
+                    if (inspections.Length > 1)
+                    {
+                        Luk_MessageBox.Show(App.Current.MainWindow,
+                                            App.Current.TryFindResource("VSstr_Error") as string,
+                                            $"{App.Current.TryFindResource("VSstr_ThereAreSeveralInspectionsWithNameInDatabase")} '{initParameters.InspectionCaption}'" +
+                                            $"\t{App.Current.TryFindResource("VSstr_TheFirstInspectionWillBeLoaded")}",
+                                            MessageBoxButton.OK,
+                                            MessageBoxImage.Error,
+                                            globalManager.IViewDBEnvironment.LangID);
+                    }
+
+                    inspectionInfo = inspections[0];
+                }
+
+                return inspectionInfo;
+            }
+
+            if (!CanContinueWithParameters(_initParameters)) return;
+
+            try
+            {
+                // MasterRun
+                _inspectionsContext = new InspectionsContext()
+                {
+                    MasterInspectionInfo = CreateInspectionInfo(_initParameters, _globalManager)
+                };
+                // PreviousRuns
+                foreach (var run in _initParameters.PreviousRuns)
+                {
+                    if (CanContinueWithParameters(run))
+                    {
+                        var prevInspectionInfo = CreateInspectionInfo(run, _globalManager);
+                        if (prevInspectionInfo is not null) _inspectionsContext.PreviousInspectionInfos.Add(prevInspectionInfo);
+                    }
+                }
+
+                if (_globalManager.InitChartMediator(_inspectionsContext))
+                {
+                    InitializationCompleted?.Invoke(this);
+                }
+            }
+            catch (Exception ex)
+            {
+                Luk_MessageBox.Show(App.Current.MainWindow,
+                                    App.Current.TryFindResource("VSstr_Error") as string,
+                                    ex.Message,
+                                    MessageBoxButton.OK,
+                                    MessageBoxImage.Error,
+                                    _globalManager.IViewDBEnvironment.LangID);
+            }
         }
         // Загрузить файл-проект
         private void UploadPF_BtnClick(object sender, RoutedEventArgs e)
         {
-            _initParameters = new();
+            static bool CanContinueWithParametersDB(InitParameters initParameters)
+            {
+                return initParameters is not null
+                    && !string.IsNullOrEmpty(initParameters.DbName)
+                    && !string.IsNullOrEmpty(initParameters.InspectionCaption);
+            }
+            static bool CanContinueWithParametersDF(InitParameters initParameters)
+            {
+                return initParameters is not null
+                    && (!string.IsNullOrEmpty(initParameters.ImuDataPath)
+                        || !string.IsNullOrEmpty(initParameters.ProfileDataPath));
+            }
+            static InspectionInfo CreateInspectionInfoDB(string pathDB, InitParameters initParameters, GlobalManager globalManager)
+            {
+                ProjectInfo projectInfo = new(pathDB, true);
+                var inspections = projectInfo.InspInfo.Where(i => string.Equals(i.Caption, initParameters.InspectionCaption, StringComparison.Ordinal))
+                                                      .ToArray();
+                InspectionInfo inspectionInfo = null;
+
+                if (inspections.Length > 0)
+                {
+                    if (inspections.Length > 1)
+                    {
+                        Luk_MessageBox.Show(App.Current.MainWindow,
+                                            App.Current.TryFindResource("VSstr_Error") as string,
+                                            $"{App.Current.TryFindResource("VSstr_ThereAreSeveralInspectionsWithNameInDatabase")} '{initParameters.InspectionCaption}'" +
+                                            $"\t{App.Current.TryFindResource("VSstr_TheFirstInspectionWillBeLoaded")}",
+                                            MessageBoxButton.OK,
+                                            MessageBoxImage.Error,
+                                            globalManager.IViewDBEnvironment.LangID);
+                    }
+
+                    inspectionInfo = inspections[0];
+                }
+
+                return inspectionInfo;
+            }
+            static InspectionInfo CreateInspectionInfoDF(string directoryPF, InitParameters initParameters)
+            {
+                InspectionInfo inspectionInfo = new(null, null, null, TableId.Undef);
+
+                if (!string.IsNullOrEmpty(initParameters.ImuDataPath))
+                {
+                    string fullPathIMU = PathTools.GetFullPath(initParameters.ImuDataPath, directoryPF);
+                    inspectionInfo.ImuDataFile = fullPathIMU;
+                }
+                if (!string.IsNullOrEmpty(initParameters.ProfileDataPath))
+                {
+                    string fullPathProfile = PathTools.GetFullPath(initParameters.ProfileDataPath, directoryPF);
+                    inspectionInfo.ProfileDataFile = fullPathProfile;
+                }
+
+                return inspectionInfo;
+            }
 
             try
             {
-                string path = FileDialogs.OpenFileDialog(App.Current.MainWindow,
+                // Загрузка файла-проекта
+                string pathProjectFile = FileDialogs.OpenFileDialog(App.Current.MainWindow,
                                                          App.Current.TryFindResource("VSstr_OpenFile") as string,
                                                          new FileDialogs.Filter(App.Current.TryFindResource("VSstr_ProjectFile") as string, GlobalManager.PROJECTEXTENSION),
                                                          GlobalManager.PROJECTEXTENSION);
-                if (!PathTools.FileExist(path)) return;
+                LoadInitParameters(pathProjectFile);
+                string directoryPF = PathTools.GetDirectory(pathProjectFile);
 
+                if (_initParameters is null) return;
+
+                _inspectionsContext = new InspectionsContext();
+                // Инициализация через БД
+                if (CanContinueWithParametersDB(_initParameters))
+                {
+                    // MasterRun
+                    string fullPathDb = GetFullPathAndFileExists(_initParameters.DbName, directoryPF);
+                    if (string.IsNullOrEmpty(fullPathDb)) return;
+
+                    InspectionInfo inspectionInfo = CreateInspectionInfoDB(fullPathDb, _initParameters, _globalManager);
+                    if (inspectionInfo is null)
+                    {
+                        string err = App.Current.TryFindResource("VSstr_ErrorLoadingInspectionMasterRun") as string;
+                        string ins = $"\n{_initParameters.DbName}-{_initParameters.InspectionCaption}";
+                        throw new Exception(err + ins);
+                    }
+                    _inspectionsContext.MasterInspectionInfo = inspectionInfo;
+
+                    // PreviousRuns
+                    foreach (var run in _initParameters.PreviousRuns)
+                    {
+                        if (CanContinueWithParametersDB(run))
+                        {
+                            string fullPathDbPrev = GetFullPathAndFileExists(run.DbName, directoryPF);
+                            if (string.IsNullOrEmpty(fullPathDbPrev)) continue;
+
+                            var prevInspectionInfo = CreateInspectionInfoDB(fullPathDbPrev, run, _globalManager);
+                            if (prevInspectionInfo is not null) _inspectionsContext.PreviousInspectionInfos.Add(prevInspectionInfo);
+                        }
+                    }
+                }
+                // Инициализация через файл данных
+                else if (CanContinueWithParametersDF(_initParameters))
+                {
+                    // MasterRun
+                    _inspectionsContext.MasterInspectionInfo = CreateInspectionInfoDF(directoryPF, _initParameters);
+
+                    // PreviousRuns
+                    foreach (var run in _initParameters.PreviousRuns)
+                    {
+                        if (CanContinueWithParametersDF(run))
+                        {
+                            _inspectionsContext.PreviousInspectionInfos.Add(CreateInspectionInfoDF(directoryPF, run));
+                        }
+                    }
+                }
+
+                if (_inspectionsContext.MasterInspectionInfo is null) return;
+                if (_globalManager.InitChartMediator(_inspectionsContext, pathProjectFile))
+                {
+                    InitializationCompleted?.Invoke(this);
+                }
             }
             catch (Exception ex)
             {

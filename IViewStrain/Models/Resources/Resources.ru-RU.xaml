@@ -10,6 +10,7 @@
     <system:String x:Key="VSstr_ChangeDatabaseStructure">Изменить структуру базы данных</system:String>
     <system:String x:Key="VSstr_ChangeLanguage">Изменить язык</system:String>
     <system:String x:Key="VSstr_CloseProgram">Закрыть программу</system:String>
+    <system:String x:Key="VSstr_CouldNotFindFile">Не удалось найти файл</system:String>
     <system:String x:Key="VSstr_Continue">Продолжить</system:String>
 
     <system:String x:Key="VSstr_Database">База данных</system:String>
@@ -18,7 +19,12 @@
     <system:String x:Key="VSstr_DownloadInspectionFromDatabase">Загрузить инспекцию (из базы данных)</system:String>
 
     <system:String x:Key="VSstr_Error">Ошибка</system:String>
+    <system:String x:Key="VSstr_ErrorLoadingInspectionMasterRun">Ошибка загрузки инспекции мастер прогона</system:String>
+    <system:String x:Key="VSstr_ErrorLoadingProjectFile">Ошибка загрузки файл-проекта</system:String>
 
+    <system:String x:Key="VSstr_FileUploadError">Ошибка загрузки файла</system:String>
+
+    <system:String x:Key="VSstr_Information">Информация</system:String>
     <system:String x:Key="VSstr_IMUFile">Файл IMU</system:String>
     <system:String x:Key="VSstr_Inspection">Инспекция</system:String>
     <system:String x:Key="VSstr_IViewDataProjectFile">Файл-проект IViewData</system:String>
@@ -37,6 +43,12 @@
 
     <system:String x:Key="VSstr_RecentlyUsed">Недавно использовались ...</system:String>
     <system:String x:Key="VSstr_ResumeLastStoppingPoint">- Возобновление с последнего места остановки</system:String>
+
+    <system:String x:Key="VSstr_SaveChanges">Сохранить изменения?</system:String>
+
+    <system:String x:Key="VSstr_TableUnsavedChanges">Таблица имеет несохраненные изменения!</system:String>
+    <system:String x:Key="VSstr_TheFirstInspectionWillBeLoaded">Загрузится первая инспекция</system:String>
+    <system:String x:Key="VSstr_ThereAreSeveralInspectionsWithNameInDatabase">В базе данных есть несколько инспекций с именем</system:String>
 
     <system:String x:Key="VSstr_UploadDF">Загрузить файл данных</system:String>
     <system:String x:Key="VSstr_UploadPF">Загрузить файл-проект</system:String>

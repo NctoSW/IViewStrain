@@ -10,6 +10,7 @@
     <system:String x:Key="VSstr_ChangeDatabaseStructure">Change the database structure</system:String>
     <system:String x:Key="VSstr_ChangeLanguage">Change language</system:String>
     <system:String x:Key="VSstr_CloseProgram">Close the program</system:String>
+    <system:String x:Key="VSstr_CouldNotFindFile">Could not find file</system:String>
     <system:String x:Key="VSstr_Continue">Continue</system:String>
 
     <system:String x:Key="VSstr_Database">Database</system:String>
@@ -18,7 +19,12 @@
     <system:String x:Key="VSstr_DownloadInspectionFromDatabase">Download inspection (from database)</system:String>
 
     <system:String x:Key="VSstr_Error">Error</system:String>
-    
+    <system:String x:Key="VSstr_ErrorLoadingInspectionMasterRun">Error loading the inspection master run</system:String>
+    <system:String x:Key="VSstr_ErrorLoadingProjectFile">Error loading project file</system:String>
+
+    <system:String x:Key="VSstr_FileUploadError">File upload error</system:String>
+
+    <system:String x:Key="VSstr_Information">Information</system:String>
     <system:String x:Key="VSstr_IMUFile">IMU file</system:String>
     <system:String x:Key="VSstr_Inspection">Inspection</system:String>
     <system:String x:Key="VSstr_IViewDataProjectFile">IViewData project file</system:String>
@@ -37,6 +43,12 @@
 
     <system:String x:Key="VSstr_RecentlyUsed">Recently used ...</system:String>
     <system:String x:Key="VSstr_ResumeLastStoppingPoint">- Resume from the last stopping point</system:String>
+
+    <system:String x:Key="VSstr_SaveChanges">Save changes?</system:String>
+    
+    <system:String x:Key="VSstr_TableUnsavedChanges">The table has unsaved changes!</system:String>
+    <system:String x:Key="VSstr_TheFirstInspectionWillBeLoaded">The first inspection will be loaded</system:String>
+    <system:String x:Key="VSstr_ThereAreSeveralInspectionsWithNameInDatabase">There are several inspections with the name in the database</system:String>
 
     <system:String x:Key="VSstr_UploadDF">Upload data file</system:String>
     <system:String x:Key="VSstr_UploadPF">Upload project file</system:String>

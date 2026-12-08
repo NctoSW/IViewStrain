@@ -9,5 +9,6 @@ namespace IViewStrain.Handlers.Imu.Repository.Managers
 {
     public sealed class ImuChartManager : ChartManager
     {
+
     }
 }

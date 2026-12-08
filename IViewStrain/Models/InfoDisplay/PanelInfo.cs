@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace IViewStrain.Models.View
+namespace IViewStrain.Models.InfoDisplay
 {
-    public class ChartConstructor
+    public class PanelInfo
     {
 
     }

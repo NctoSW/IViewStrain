@@ -51,7 +51,7 @@ namespace IViewStrain.Models.Parameters
             }
         }
         /// <summary>
-        /// Полное имя IMU файла
+        /// Полное имя файла IMU
         /// </summary>
         public string ImuDataPath
         {
@@ -63,7 +63,7 @@ namespace IViewStrain.Models.Parameters
             }
         }
         /// <summary>
-        /// Полное имя профиля файла
+        /// Полное имя файла профиля
         /// </summary>
         public string ProfileDataPath
         {

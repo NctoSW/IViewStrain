@@ -14,10 +14,11 @@ namespace IViewStrain.Repository.Managers
     {
         public const string APPLICATIONNAME = "IViewStrain";
         public const string PROJECTEXTENSION = ".ivsproj";
-        private static readonly string _globalSettingPath = @$"Software\\NCTO\\{APPLICATIONNAME}";
+        private static readonly string _globalSettingPath = $"Software\\NCTO\\{APPLICATIONNAME}";
 
         private readonly MainWindow _mainWindow;
         private readonly string _title;
+        private ChartMediator _chartMediator;
 
         public readonly iViewDBEnvironment IViewDBEnvironment;
         public readonly IViewStrainEnvironment IViewStrainEnvironment;
@@ -42,6 +43,7 @@ namespace IViewStrain.Repository.Managers
         private void OpenLoadingControl()
         {
             LoadingControl loadingControl = new(this);
+            loadingControl.InitializationCompleted += LoadingControl_InitializationCompleted;
             _mainWindow.Content_UserControl.Content = loadingControl;
         }
         private static string CreateTitle()
@@ -117,14 +119,20 @@ namespace IViewStrain.Repository.Managers
         {
             _mainWindow.Close();
         }
-        public bool InitChartManager(InitParameters parameters, string fileProject = null)
+        /// <summary>
+        /// Инициализация ChartMediator
+        /// </summary>
+        /// <param name="parameters"></param>
+        /// <param name="fileProject"></param>
+        /// <returns></returns>
+        public bool InitChartMediator(InspectionsContext inspections, string projectFile = null)
         {
             System.Windows.Forms.Cursor.Current = System.Windows.Forms.Cursors.WaitCursor;
             bool result = true;
 
             try
             {
-
+                _chartMediator = new ChartMediator(this, inspections);
             }
             catch (Exception ex)
             {
@@ -140,6 +148,18 @@ namespace IViewStrain.Repository.Managers
         }
 
         // EVENTS
+        private void LoadingControl_InitializationCompleted(LoadingControl sender)
+        {
+            if (sender is LoadingControl lc)
+            {
+                // Закрытие LoadingControl
+                lc.InitializationCompleted -= LoadingControl_InitializationCompleted;
+                lc.Close();
+                _mainWindow.Content_UserControl.Content = null;
+
+                _mainWindow.Content_UserControl.Content = _chartMediator.ChartViewControl;
+            }
+        }
         private void ProjectEditorControl_CloseControl(System.Windows.Controls.UserControl sender)
         {
             (sender as IClosableUserControl).CloseControl -= ProjectEditorControl_CloseControl;
