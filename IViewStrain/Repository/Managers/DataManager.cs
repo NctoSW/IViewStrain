@@ -1,9 +1,8 @@
 ﻿using System.IO;
 using System.Windows;
 using IViewStrain.Repository.Interfaces;
-using IViewStrain.Repository.Tables;
-using Ncto.Luk.Controls.WPF;
 using Ncto.Luk.iViewData.DataProviders;
+using Ncto.Luk.iViewData.DataProviders.Imu;
 using Ncto.Luk.iViewDB;
 using Ncto.Luk.iViewDB.Controls;
 using Ncto.Luk.PigData.Imu;
@@ -21,19 +20,15 @@ namespace IViewStrain.Repository.Managers
         private readonly bool _hasDataBase;
         private readonly IdatManager _idatManager;
         private readonly NdatManager _ndatManager;
-        private DataCenter _dataCenter;
+        private readonly DataCenter _dataCenter;
 
         public ViewSQLiteDataBase DataBase => _dataBase;
         public ViewSQLiteTable Table => _table;
         public ViewDBTableControl TableControl => _tableControl;
         public ITableProvider TableProvider => _tableProvider;
         public bool HasDataBase => _hasDataBase;
-        public DataCenter DataCenter
-        {
-            get => _dataCenter;
-            set => _dataCenter = value;
-        }
-
+        public DataCenter DataCenter => _dataCenter;
+        
         public DataManager(ChartManager chartManager, InspectionInfo inspectionInfo)
         {
             _chartManager = chartManager;
@@ -95,6 +90,8 @@ namespace IViewStrain.Repository.Managers
                     //                    globalManager.IViewDBEnvironment.LangID));
                 }
             }
+            // DataCenter
+            _dataCenter = CreateDataCenter();
             // база данных
             if (inspectionInfo.ProjectInfo is not null)
             {
@@ -139,15 +136,11 @@ namespace IViewStrain.Repository.Managers
             }
         }
 
-        private void Table_ChangeFinished(object sender, EventArgs e)
+        private DataCenter CreateDataCenter()
         {
-
+            // Если будем загружать FileManager, дописать фабричным методом
+            return new ImuDataCenter(_ndatManager, _idatManager);
         }
-        private void DataBase_Changed(object sender, DbChangedEventArgs e)
-        {
-
-        }
-
         public void Dispose()
         {
             if (_disposed) return;
@@ -180,6 +173,16 @@ namespace IViewStrain.Repository.Managers
             }
 
             _disposed = true;
+        }
+
+        // EVENTS
+        private void Table_ChangeFinished(object sender, EventArgs e)
+        {
+
+        }
+        private void DataBase_Changed(object sender, DbChangedEventArgs e)
+        {
+
         }
     }
 }

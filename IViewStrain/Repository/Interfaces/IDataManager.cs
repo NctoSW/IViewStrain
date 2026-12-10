@@ -29,6 +29,6 @@ namespace IViewStrain.Repository.Interfaces
         /// <summary>
         /// Центр работы с данными
         /// </summary>
-        public DataCenter DataCenter { get; set; }
+        public DataCenter DataCenter { get; }
     }
 }

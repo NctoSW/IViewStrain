@@ -4,10 +4,50 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:IViewStrain.View"
+             xmlns:charts="clr-namespace:Ncto.Luk.Charts.WPF;assembly=Ncto.Luk.Charts"
+             xmlns:control="clr-namespace:Ncto.Luk.Controls.WPF;assembly=Ncto.Luk.Controls"
              mc:Ignorable="d" 
-             d:DesignHeight="450"
-             d:DesignWidth="800">
+             d:DesignHeight="1000"
+             d:DesignWidth="1000">
+    <UserControl.Resources>
+        
+    </UserControl.Resources>
     <Grid>
-            
+        <DockPanel Background="Black">
+            <!--Меню-->
+            <ToolBarTray x:Name="TooBarTray"
+                         Background="Silver"
+                         DockPanel.Dock="Top"
+                         IsLocked="True">
+                <ToolBar Focusable="False"
+                         SnapsToDevicePixels="True"
+                         UseLayoutRounding="True">
+                    
+                </ToolBar>
+            </ToolBarTray>
+
+            <!--Информационная панель-->
+            <Grid x:Name="PanelInfo"
+                  DockPanel.Dock="Right"
+                  HorizontalAlignment="Right"
+                  SnapsToDevicePixels="True"
+                  UseLayoutRounding="True">
+                <Border BorderBrush="DimGray"
+                        BorderThickness="2,2,0,0"
+                        CornerRadius="10,0,0,10"
+                        Background="Silver"
+                        Width="150">
+                    
+                </Border>
+            </Grid>
+
+            <!--Отображение графиков-->
+            <charts:ChartComposer x:Name="ChartComposer"
+                                  DockPanel.Dock="Bottom"
+                                  SnapsToDevicePixels="True"
+                                  UseLayoutRounding="True">
+
+            </charts:ChartComposer>
+        </DockPanel>
     </Grid>
 </UserControl>

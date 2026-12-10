@@ -4,8 +4,11 @@ using System.Windows;
 using IViewStrain.Models.Parameters;
 using IViewStrain.Models.Settings;
 using IViewStrain.View;
+using Ncto.Luk.Controls.WPF;
 using Ncto.Luk.iViewDB;
 using Ncto.Luk.iViewDB.Controls;
+using Ncto.Luk.iViewDBIDs;
+using Ncto.Luk.Tools.IO;
 using static Ncto.Luk.Controls.WPF.Luk_MessageBox;
 
 namespace IViewStrain.Repository.Managers
@@ -40,12 +43,6 @@ namespace IViewStrain.Repository.Managers
             _mainWindow.Closing += MainWindow_Closing;
         }
 
-        private void OpenLoadingControl()
-        {
-            LoadingControl loadingControl = new(this);
-            loadingControl.InitializationCompleted += LoadingControl_InitializationCompleted;
-            _mainWindow.Content_UserControl.Content = loadingControl;
-        }
         private static string CreateTitle()
         {
             string version = Assembly.GetExecutingAssembly().GetName().Version.ToString();
@@ -53,6 +50,30 @@ namespace IViewStrain.Repository.Managers
             string time = File.GetLastWriteTime(appName).ToString();
 
             return $"{APPLICATIONNAME} ({version}, {time})";
+        }
+        private static string GetImageResource(InspectionTypeId inspectionType)
+        {
+            return inspectionType switch
+            {
+                InspectionTypeId.MCC => "Insp_GT_16x16",
+                InspectionTypeId.SCC => "Insp_SCC_16x16",
+                InspectionTypeId.MFL => "Insp_MFL_16x16",
+                InspectionTypeId.TFI => "Insp_TFI_16x16",
+                InspectionTypeId.UTM => "Insp_UTM_16x16",
+                InspectionTypeId.UTWM => "Insp_UTWM_16x16",
+                InspectionTypeId.UTCDL => "Insp_UTCDL_16x16",
+                InspectionTypeId.UTCDT => "Insp_UTCDT_16x16",
+                InspectionTypeId.UTCDLWM => "Insp_UTCDL_16x16",
+                InspectionTypeId.UTCDTWM => "Insp_UTCDT_16x16",
+                InspectionTypeId.IMU => "Insp_IMU_16x16",
+                _ => null,
+            };
+        }
+        private void OpenLoadingControl()
+        {
+            LoadingControl loadingControl = new(this);
+            loadingControl.InitializationCompleted += LoadingControl_InitializationCompleted;
+            _mainWindow.Content_UserControl.Content = loadingControl;
         }
 
         /// <summary>
@@ -133,6 +154,8 @@ namespace IViewStrain.Repository.Managers
             try
             {
                 _chartMediator = new ChartMediator(this, inspections);
+
+                AddToRecentFile(projectFile, inspections.MasterInspectionInfo.Caption);
             }
             catch (Exception ex)
             {
@@ -145,6 +168,37 @@ namespace IViewStrain.Repository.Managers
             }
             
             return result;
+        }
+        /// <summary>
+        /// Сохранить последний открытый файл-проект
+        /// </summary>
+        /// <param name="fullFileName"></param>
+        /// <param name="inspection"></param>
+        public void AddToRecentFile(string fullFileName, string inspectionCaption = null)
+        {
+            if (string.IsNullOrEmpty(fullFileName)) return;
+            inspectionCaption ??= string.Empty;
+            string imageResource = GetImageResource(InspectionTypeId.IMU);
+
+            // Сохр только файл-проект
+            if (PathTools.GetExtension(fullFileName).ToLower() != PROJECTEXTENSION) return;
+
+            if (IViewDBEnvironment.RecentFiles.Any(o => string.Compare(o.FileInfo.FullName, fullFileName, true) == 0 && string.Compare(o.Comment, inspectionCaption, false) == 0))
+            {
+                RecentFileInfo item = IViewDBEnvironment.RecentFiles.First(o => string.Compare(o.FileInfo.FullName, fullFileName, true) == 0
+                                                                             && string.Compare(o.Comment, inspectionCaption, false) == 0);
+                int idx = IViewDBEnvironment.RecentFiles.IndexOf(item);
+                IViewDBEnvironment.RecentFiles.Move(idx, 0);
+            }
+            else
+            {
+                IViewDBEnvironment.RecentFiles.Insert(0, new(new(fullFileName), imageResource, inspectionCaption));
+            }
+
+            while (IViewDBEnvironment.RecentFiles.Count > 10)
+            {
+                IViewDBEnvironment.RecentFiles.RemoveAt(IViewDBEnvironment.RecentFiles.Count - 1);
+            }
         }
 
         // EVENTS
@@ -162,7 +216,10 @@ namespace IViewStrain.Repository.Managers
         }
         private void ProjectEditorControl_CloseControl(System.Windows.Controls.UserControl sender)
         {
-            (sender as IClosableUserControl).CloseControl -= ProjectEditorControl_CloseControl;
+            if (sender is IClosableUserControl us)
+            {
+                us.CloseControl -= ProjectEditorControl_CloseControl;
+            }
             OpenLoadingControl();
         }
         private void MainWindow_Closing(object? sender, System.ComponentModel.CancelEventArgs e)
