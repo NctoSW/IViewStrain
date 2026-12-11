@@ -13,14 +13,14 @@ namespace IViewStrain.Repository.Managers
 {
     public abstract class ChartManager
     {
-        protected readonly Measurer _measurer;
-        protected readonly RunParameters _runParameters;
-        protected readonly IDataManager _dataManager;
-        protected readonly Dictionary<ChannelId, DataChannel[]> _channelsIdat;
-        protected readonly Dictionary<ChannelId, DataChannel[]> _channelsNdat;
-        protected readonly SeriesFactory _seriesFactory;
+        protected Measurer _measurer;
+        protected RunParameters _runParameters;
+        protected IDataManager _dataManager;
+        protected Dictionary<ChannelId, DataChannel[]> _channelsIdat;
+        protected Dictionary<ChannelId, DataChannel[]> _channelsNdat;
+        protected SeriesFactory _seriesFactory;
 
-        protected ChartManager()
+        public ChartManager()
         {
             
         }
