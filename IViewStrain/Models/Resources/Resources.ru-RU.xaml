@@ -5,54 +5,108 @@
         <ResourceDictionary Source="/Ncto.Luk.iViewDB;component/Resources/Resources.ru-RU.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
+    <system:String x:Key="VSstr_Accelerometer">Aкселерометр</system:String>
+    <system:String x:Key="VSstr_AccelerometerX">Aкселерометр X</system:String>
+    <system:String x:Key="VSstr_AccelerometerY">Aкселерометр Y</system:String>
+    <system:String x:Key="VSstr_AccelerometerZ">Aкселерометр Z</system:String>
     <system:String x:Key="VSstr_AddRun">Добавить прогон</system:String>
-    
+    <system:String x:Key="VSstr_AngularPosition">Угловое положение</system:String>
+    <system:String x:Key="VSstr_Azimuth">Азимут</system:String>
+
+    <system:String x:Key="VSstr_BendDirection">Направление изгиба</system:String>
+
     <system:String x:Key="VSstr_ChangeDatabaseStructure">Изменить структуру базы данных</system:String>
     <system:String x:Key="VSstr_ChangeLanguage">Изменить язык</system:String>
     <system:String x:Key="VSstr_CloseProgram">Закрыть программу</system:String>
     <system:String x:Key="VSstr_CouldNotFindFile">Не удалось найти файл</system:String>
     <system:String x:Key="VSstr_Continue">Продолжить</system:String>
+    <system:String x:Key="VSstr_Curvature">Кривизна</system:String>
+    <system:String x:Key="VSstr_CurvatureLargeRadiusHorizontalPlane">Кривизна для больших радиусов в гор-ой пл.</system:String>
+    <system:String x:Key="VSstr_CurvatureLargeRadiusVerticalPlane">Кривизна для больших радиусов в вер-ой пл.</system:String>
+    <system:String x:Key="VSstr_CurvatureMediumRadiusHorizontalPlane">Кривизна для средних радиусов в гор-ой пл.</system:String>
+    <system:String x:Key="VSstr_CurvatureMediumRadiusVerticalPlane">Кривизна для средних радиусов в вер-ой пл.</system:String>
+    <system:String x:Key="VSstr_CurvatureRadius">Радиус кривизны</system:String>
+    <system:String x:Key="VSstr_CurvatureSmallRadiusHorizontalPlane">Кривизна для малых радиусов в гор-ой пл.</system:String>
+    <system:String x:Key="VSstr_CurvatureSmallRadiusVerticalPlane">Кривизна для малых радиусов в вер-ой пл.</system:String>
 
     <system:String x:Key="VSstr_Database">База данных</system:String>
     <system:String x:Key="VSstr_DeleteDF">Удалить файл данных</system:String>
     <system:String x:Key="VSstr_DeleteRun">Удалить прогон</system:String>
+    <system:String x:Key="VSstr_Distance">Дистанция</system:String>
     <system:String x:Key="VSstr_DownloadInspectionFromDatabase">Загрузить инспекцию (из базы данных)</system:String>
 
     <system:String x:Key="VSstr_Error">Ошибка</system:String>
     <system:String x:Key="VSstr_ErrorLoadingInspectionMasterRun">Ошибка загрузки инспекции мастер прогона</system:String>
     <system:String x:Key="VSstr_ErrorLoadingProjectFile">Ошибка загрузки файл-проекта</system:String>
+    <system:String x:Key="VSstr_ErrorSavingProjectFile">Ошибка сохранения файл-проекта</system:String>
 
     <system:String x:Key="VSstr_FileUploadError">Ошибка загрузки файла</system:String>
+
+    <system:String x:Key="VSstr_Gyroscope">Гироскоп</system:String>
+    <system:String x:Key="VSstr_GyroscopeX">Гироскоп X</system:String>
+    <system:String x:Key="VSstr_GyroscopeY">Гироскоп Y</system:String>
+    <system:String x:Key="VSstr_GyroscopeZ">Гироскоп Z</system:String>
+
+    <system:String x:Key="VSstr_Height">Высота</system:String>
+    <system:String x:Key="VSstr_HeightWGS">Высота (WGS 84)</system:String>
+    <system:String x:Key="VSstr_HorizontalAxialStrain">Горизонтальная осевая деформация</system:String>
+    <system:String x:Key="VSstr_HorizontalAxialStarinLargeRadius">Горизонтальная осевая деформация для бол. рад.</system:String>
+    <system:String x:Key="VSstr_HorizontalAxialStarinMediumRadius">Горизонтальная осевая деформация для ср. рад.</system:String>
+    <system:String x:Key="VSstr_HorizontalAxialStarinSmallRadius">Горизонтальная осевая деформация для мал. рад.</system:String>
 
     <system:String x:Key="VSstr_Information">Информация</system:String>
     <system:String x:Key="VSstr_IMUFile">Файл IMU</system:String>
     <system:String x:Key="VSstr_Inspection">Инспекция</system:String>
+    <system:String x:Key="VSstr_InternalTemperatures">Внутренняя температура</system:String>
     <system:String x:Key="VSstr_IViewDataProjectFile">Файл-проект IViewData</system:String>
     <system:String x:Key="VSstr_IViewDataProjectFileEXT">Файл-проект IViewData (.ivdproj)</system:String>
-    
+
+    <system:String x:Key="VSstr_LargeRadiusCurvature">Большой радиус кривизны</system:String>
+    <system:String x:Key="VSstr_LatitudeWGS">Широта (WGS 84)</system:String>
     <system:String x:Key="VSstr_LoadDatabase">Загрузить базу данных</system:String>
+    <system:String x:Key="VSstr_LongitudeWGS">Долгота (WGS 84)</system:String>
     
     <system:String x:Key="VSstr_MasterRun">Основной прогон</system:String>
+    <system:String x:Key="VSstr_MediumRadiusCurvature">Средний радиус кривизны</system:String>
     <system:String x:Key="VSstr_ModifyingData">- Изменение данных</system:String>
+    <system:String x:Key="VSstr_ModulusTotalCurvature">Модуль общей кривизны</system:String>
 
+    <system:String x:Key="VSstr_Odoimpulses">Одоимпульсы</system:String>
     <system:String x:Key="VSstr_OpenFile">Открыть файл</system:String>
 
+    <system:String x:Key="VSstr_Percent">Проценты, %</system:String>
+    <system:String x:Key="VSstr_Pitch">Тангаж</system:String>
     <system:String x:Key="VSstr_ProjectFile">Файл-проект</system:String>
     <system:String x:Key="VSstr_ProfileFile">Файл профиля</system:String>
     <system:String x:Key="VSstr_PreviousRun">Предыдущий прогон</system:String>
 
+    <system:String x:Key="VSstr_Radius">Радиус</system:String>
     <system:String x:Key="VSstr_RecentlyUsed">Недавно использовались ...</system:String>
     <system:String x:Key="VSstr_ResumeLastStoppingPoint">- Возобновление с последнего места остановки</system:String>
+    <system:String x:Key="VSstr_Roll">Крен</system:String>
 
     <system:String x:Key="VSstr_SaveChanges">Сохранить изменения?</system:String>
+    <system:String x:Key="VSstr_Speed">Скорость</system:String>
+    <system:String x:Key="VSstr_SmallRadiusCurvature">Малый радиус кривизны</system:String>
+    <system:String x:Key="VSstr_SyntheticCurvatureHorizontalPlane">Cинтетическая кривизна в гор-ой пл.</system:String>
+    <system:String x:Key="VSstr_SyntheticCurvatureVerticalPlane">Cинтетическая кривизна в вер-ой пл.</system:String>
 
     <system:String x:Key="VSstr_TableUnsavedChanges">Таблица имеет несохраненные изменения!</system:String>
     <system:String x:Key="VSstr_TheFirstInspectionWillBeLoaded">Загрузится первая инспекция</system:String>
     <system:String x:Key="VSstr_ThereAreSeveralInspectionsWithNameInDatabase">В базе данных есть несколько инспекций с именем</system:String>
+    <system:String x:Key="VSstr_Temperature">Температура</system:String>
+    <system:String x:Key="VSstr_TotalAxialStrain">Полная осевая деформация</system:String>
+    <system:String x:Key="VSstr_TotalAxialStrainLargeRadius">Полная осевая деформация для бол. рад.</system:String>
+    <system:String x:Key="VSstr_TotalAxialStrainMediumRadius">Полная осевая деформация для ср. рад.</system:String>
+    <system:String x:Key="VSstr_TotalAxialStrainSmallRadius">Полная осевая деформация для мал. рад.</system:String>
 
     <system:String x:Key="VSstr_UploadDF">Загрузить файл данных</system:String>
     <system:String x:Key="VSstr_UploadPF">Загрузить файл-проект</system:String>
     <system:String x:Key="VSstr_UserSettings">Настройки пользователя</system:String>
 
+    <system:String x:Key="VSstr_VerticalAxialStarin">Вертикальная осевая деформация</system:String>
+    <system:String x:Key="VSstr_VerticalAxialStarinLargeRadius">Вертикальная осевая деформация для бол. рад.</system:String>
+    <system:String x:Key="VSstr_VerticalAxialStarinMediumRadius">Вертикальная осевая деформация для ср. рад.</system:String>
+    <system:String x:Key="VSstr_VerticalAxialStarinSmallRadius">Вертикальная осевая деформация для мал. рад.</system:String>
     <system:String x:Key="VSstr_ViewingData">- Просмотр данных</system:String>
 </ResourceDictionary>

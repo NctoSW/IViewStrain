@@ -17,7 +17,6 @@
   <ItemGroup>
     <Folder Include="Models\View\" />
     <Folder Include="Repository\Tables\Channels\" />
-    <Folder Include="View\ChartControls\" />
     <Folder Include="View\SettingControls\" />
     <Folder Include="View\ProjectControls\" />
   </ItemGroup>

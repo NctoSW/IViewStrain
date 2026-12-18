@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using IViewStrain.Handlers.Imu.Models.Parameters;
+﻿using IViewStrain.Handlers.Imu.Models.Parameters;
 using IViewStrain.Handlers.Imu.Repository.Series;
 using IViewStrain.Repository.Managers;
 using Ncto.Luk.iViewData.DataChannels;
@@ -17,20 +12,24 @@ namespace IViewStrain.Handlers.Imu.Repository.Managers
     {
         private readonly ImuRunParameters _imuRunParameters;
 
-        public ImuChartManager(ChartMediator chartMediator, InspectionInfo inspectionInfo, string fileProject)
+        public ImuChartManager(ChartMediator chartMediator, InspectionInfo inspectionInfo, string projectFile)
         {
             // DataManager
             _dataManager = new DataManager(this, inspectionInfo);
+            ImuDataCenter dataCenter = _dataManager.DataCenter as ImuDataCenter;
             // RunParameters
-            _imuRunParameters = new();
+            _imuRunParameters = new(dataCenter, inspectionInfo, projectFile)
+            {
+                InspectionTypeId = Ncto.Luk.iViewDBIDs.InspectionTypeId.IMU
+            };
             _runParameters = _imuRunParameters;
             // Channels
-            if (_imuRunParameters.HasIdatChannels) _channelsIdat = _dataManager.DataCenter.CreateIdatChannels();
-            if (_imuRunParameters.HasNdatChannels) _channelsNdat = _dataManager.DataCenter.CreateNdatChannels();
+            if (_imuRunParameters.HasIdatChannels) _channelsIdat = dataCenter.CreateIdatChannels();
+            if (_imuRunParameters.HasNdatChannels) _channelsNdat = dataCenter.CreateNdatChannels();
             // Series
             _seriesFactory = new ImuSeriesFactory();
             // Measurer
-            _measurer = new ImuMeasurer(_dataManager.DataCenter as ImuDataCenter, _runParameters);
+            _measurer = new ImuMeasurer(dataCenter, _runParameters);
         }
     }
 }

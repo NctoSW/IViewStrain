@@ -5,54 +5,108 @@
         <ResourceDictionary Source="/Ncto.Luk.iViewDB;component/Resources/Resources.en-US.xaml"/>
     </ResourceDictionary.MergedDictionaries>
 
+    <system:String x:Key="VSstr_Accelerometer">Accelerometer</system:String>
+    <system:String x:Key="VSstr_AccelerometerX">Accelerometer X</system:String>
+    <system:String x:Key="VSstr_AccelerometerY">Accelerometer Y</system:String>
+    <system:String x:Key="VSstr_AccelerometerZ">Accelerometer Z</system:String>
     <system:String x:Key="VSstr_AddRun">Add run</system:String>
-    
+    <system:String x:Key="VSstr_AngularPosition">Angular position</system:String>
+    <system:String x:Key="VSstr_Azimuth">Azimuth</system:String>
+
+    <system:String x:Key="VSstr_BendDirection">Bend direction</system:String>
+
     <system:String x:Key="VSstr_ChangeDatabaseStructure">Change the database structure</system:String>
     <system:String x:Key="VSstr_ChangeLanguage">Change language</system:String>
     <system:String x:Key="VSstr_CloseProgram">Close the program</system:String>
     <system:String x:Key="VSstr_CouldNotFindFile">Could not find file</system:String>
     <system:String x:Key="VSstr_Continue">Continue</system:String>
+    <system:String x:Key="VSstr_Curvature">Curvature</system:String>
+    <system:String x:Key="VSstr_CurvatureLargeRadiusVerticalPlane">Curvature for large radius in the vertical plane</system:String>
+    <system:String x:Key="VSstr_CurvatureLargeRadiusHorizontalPlane">Curvature for large radius in the horizontal plane</system:String>
+    <system:String x:Key="VSstr_CurvatureMediumRadiusVerticalPlane">Curvature for medium radius in the vertical plane</system:String>
+    <system:String x:Key="VSstr_CurvatureMediumRadiusHorizontalPlane">Curvature for medium radius in the horizontal plane</system:String>
+    <system:String x:Key="VSstr_CurvatureRadius">Curvature radius</system:String>
+    <system:String x:Key="VSstr_CurvatureSmallRadiusVerticalPlane">Curvature for small radius in the vertical plane</system:String>
+    <system:String x:Key="VSstr_CurvatureSmallRadiusHorizontalPlane">Curvature for small radius in the horizontal plane</system:String>
 
     <system:String x:Key="VSstr_Database">Database</system:String>
     <system:String x:Key="VSstr_DeleteDF">Delete data file</system:String>
     <system:String x:Key="VSstr_DeleteRun">Delete run</system:String>
+    <system:String x:Key="VSstr_Distance">Distance</system:String>
     <system:String x:Key="VSstr_DownloadInspectionFromDatabase">Download inspection (from database)</system:String>
 
     <system:String x:Key="VSstr_Error">Error</system:String>
     <system:String x:Key="VSstr_ErrorLoadingInspectionMasterRun">Error loading the inspection master run</system:String>
     <system:String x:Key="VSstr_ErrorLoadingProjectFile">Error loading project file</system:String>
+    <system:String x:Key="VSstr_ErrorSavingProjectFile">Error saving project file</system:String>
 
     <system:String x:Key="VSstr_FileUploadError">File upload error</system:String>
+
+    <system:String x:Key="VSstr_Gyroscope">Gyroscope</system:String>
+    <system:String x:Key="VSstr_GyroscopeX">Gyroscope X</system:String>
+    <system:String x:Key="VSstr_GyroscopeY">Gyroscope Y</system:String>
+    <system:String x:Key="VSstr_GyroscopeZ">Gyroscope Z</system:String>
+
+    <system:String x:Key="VSstr_Height">Height</system:String>
+    <system:String x:Key="VSstr_HeightWGS">Height (WGS 84)</system:String>
+    <system:String x:Key="VSstr_HorizontalAxialStrain">Horizontal axial strain</system:String>
+    <system:String x:Key="VSstr_HorizontalAxialStarinSmallRadius">Horizontal axial strain for small radius</system:String>
+    <system:String x:Key="VSstr_HorizontalAxialStarinMediumRadius">Horizontal axial strain for medium radius</system:String>
+    <system:String x:Key="VSstr_HorizontalAxialStarinLargeRadius">Horizontal axial strain for large radius</system:String>
 
     <system:String x:Key="VSstr_Information">Information</system:String>
     <system:String x:Key="VSstr_IMUFile">IMU file</system:String>
     <system:String x:Key="VSstr_Inspection">Inspection</system:String>
+    <system:String x:Key="VSstr_InternalTemperatures">Internal temperature</system:String>
     <system:String x:Key="VSstr_IViewDataProjectFile">IViewData project file</system:String>
     <system:String x:Key="VSstr_IViewDataProjectFileEXT">IViewData project file (.ivdproj)</system:String>
 
+    <system:String x:Key="VSstr_LargeRadiusCurvature">Large radius of curvature</system:String>
+    <system:String x:Key="VSstr_LatitudeWGS">Latitude (WGS 84)</system:String>
     <system:String x:Key="VSstr_LoadDatabase">Load database</system:String>
+    <system:String x:Key="VSstr_LongitudeWGS">Longitude (WGS 84)</system:String>
     
     <system:String x:Key="VSstr_MasterRun">Master run</system:String>
+    <system:String x:Key="VSstr_MediumRadiusCurvature">Medium radius of curvature</system:String>
     <system:String x:Key="VSstr_ModifyingData">- Modifying data</system:String>
+    <system:String x:Key="VSstr_ModulusTotalCurvature">Modulus of total curvature</system:String>
 
+    <system:String x:Key="VSstr_Odoimpulses">Odoimpulses</system:String>
     <system:String x:Key="VSstr_OpenFile">Open file</system:String>
 
+    <system:String x:Key="VSstr_Percent">Percents, %</system:String>
+    <system:String x:Key="VSstr_Pitch">Pitch</system:String>
     <system:String x:Key="VSstr_ProjectFile">Project file</system:String>
     <system:String x:Key="VSstr_ProfileFile">Profile file</system:String>
     <system:String x:Key="VSstr_PreviousRun">Previous run</system:String>
 
+    <system:String x:Key="VSstr_Radius">Radius</system:String>
     <system:String x:Key="VSstr_RecentlyUsed">Recently used ...</system:String>
     <system:String x:Key="VSstr_ResumeLastStoppingPoint">- Resume from the last stopping point</system:String>
+    <system:String x:Key="VSstr_Roll">Roll</system:String>
 
     <system:String x:Key="VSstr_SaveChanges">Save changes?</system:String>
-    
+    <system:String x:Key="VSstr_Speed">Speed</system:String>
+    <system:String x:Key="VSstr_SmallRadiusCurvature">Small radius of curvature</system:String>
+    <system:String x:Key="VSstr_SyntheticCurvatureHorizontalPlane">Synthetic curvature in the horizontal plane</system:String>
+    <system:String x:Key="VSstr_SyntheticCurvatureVerticalPlane">Synthetic curvature in the vertical plane</system:String>
+
     <system:String x:Key="VSstr_TableUnsavedChanges">The table has unsaved changes!</system:String>
     <system:String x:Key="VSstr_TheFirstInspectionWillBeLoaded">The first inspection will be loaded</system:String>
     <system:String x:Key="VSstr_ThereAreSeveralInspectionsWithNameInDatabase">There are several inspections with the name in the database</system:String>
+    <system:String x:Key="VSstr_Temperature">Temperature</system:String>
+    <system:String x:Key="VSstr_TotalAxialStrain">Total axial strain</system:String>
+    <system:String x:Key="VSstr_TotalAxialStrainLargeRadius">Total axial strain for large radius</system:String>
+    <system:String x:Key="VSstr_TotalAxialStrainMediumRadius">Total axial strain for medium radius</system:String>
+    <system:String x:Key="VSstr_TotalAxialStrainSmallRadius">Total axial strain for small radius</system:String>
 
     <system:String x:Key="VSstr_UploadDF">Upload data file</system:String>
     <system:String x:Key="VSstr_UploadPF">Upload project file</system:String>
     <system:String x:Key="VSstr_UserSettings">User settings</system:String>
 
+    <system:String x:Key="VSstr_VerticalAxialStarin">Vertical axial strain</system:String>
+    <system:String x:Key="VSstr_VerticalAxialStarinSmallRadius">Vertical axial strain for small radius</system:String>
+    <system:String x:Key="VSstr_VerticalAxialStarinMediumRadius">Vertical axial strain for medium radius</system:String>
+    <system:String x:Key="VSstr_VerticalAxialStarinLargeRadius">Vertical axial strain for large radius</system:String>
     <system:String x:Key="VSstr_ViewingData">- Viewing data</system:String>
 </ResourceDictionary>
